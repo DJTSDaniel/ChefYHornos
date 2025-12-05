@@ -4,6 +4,14 @@
 #include <pthread.h> // Para Crear Hilos
 #include <time.h>    // Para time() y srand()
 
+//Struct
+typedef struct{
+    int idChef;
+    int numPlatillos;
+    int platillosPreparados;
+}ChefData;
+//Fin Struct
+
 //Variables Globales
 pthread_mutex_t hornoMutex; //Bloquear Horno
 pthread_mutex_t printMutex; //Bloquear barra de impresion
@@ -18,6 +26,7 @@ void printBarraProgreso(int porcentaje);
 //------------ Metodos -----------------
 int main (){
     int numeroChefs;
+    int numeroPlatillos;
     
     srand(time(NULL)); // Inicializar semilla para números aleatorios
 
