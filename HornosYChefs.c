@@ -103,9 +103,8 @@ void preparandoIngredientes(int idChef) {
     int tiempoPreparacion = rand() % 3 + 1;
     
     pthread_mutex_lock(&printMutex);
-    // CORRECCIÓN: Añadir el segundo argumento
-    printf("Chef %d esta preparando sus ingredientes (%d segundos) \n", 
-           idChef, tiempoPreparacion);
+    printf("============ PREPARANDO INGREDIENTES ============");
+    printf("Chef %d esta preparando sus ingredientes (%d segundos) \n", idChef, tiempoPreparacion);
     mostrarBarraProgresoTiempoV2(tiempoPreparacion);
     pthread_mutex_unlock(&printMutex);
 }
@@ -117,11 +116,14 @@ void *horno(void *arg) {
     int tiempoHorneando = rand() % 5 + 2;
     
     pthread_mutex_lock(&printMutex);
+    printf("=====================HORNEANDO=====================\n");
     printf("El Chef %d esta horneando el platillo %d: \n", idChef, numPlatillo);
     pthread_mutex_unlock(&printMutex);
     
-    setBarraEstado(tiempoHorneando);
-    
+    pthread_mutex_lock(&printMutex); 
+    setBarraEstado(tiempoHorneando); //<=== Faltaba bloquear esto por eso se saltaba las lineas
+    pthread_mutex_unlock(&printMutex);
+
     pthread_mutex_lock(&printMutex);
     printf("El Chef %d termino de hornear el platillo %d \n\n", idChef, numPlatillo);
     pthread_mutex_unlock(&printMutex);
@@ -162,5 +164,5 @@ void mostrarBarraProgresoTiempoV2(int segundos) {
         printBarraProgreso(i * 2);  // *2 porque 50 pasos = 100%
         usleep(intervalo_ms * 1000);
     }
-    printf("\nCompletado!\n");
+    printf("\nCompletado!\n \n");
 }
